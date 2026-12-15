@@ -6,30 +6,47 @@ public class Ativ4 {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-
-        String animal[];
-        animal = new String[5];
-        String fruta[];
-        fruta = new String[5];
-        String mesclador[];
-        mesclador = new String[10];
-
-        for (int contador = 0; contador < 5; contador++) {
-            System.out.println("digite um animal");
-            animal[contador] = teclado.next();
-
-        }
-        for (int contador = 0; contador < 5; contador++){
-           System.out.println("digite uma fruta");
-           fruta[contador] = teclado.next();
+        
+        String [] nomes = new String[6];
+        double [][] notas = new double[6][3];
+       
+        
+        for (int i = 0; i < 6; i++) {
+            System.out.println("digite o nome do aluno");
+            nomes[i] = teclado.nextLine();
         }
         
-        for (int contador = 0; contador<5;contador++){
-            mesclador[contador] = animal[contador];
-            System.out.println(mesclador[contador]+",");
-            mesclador[contador] = fruta[contador];
-            System.out.println(mesclador[contador]+",");
+        for (int line = 0; line < 6; line++) {
+            for (int colun = 0; colun < 3; colun++) {
+                System.out.println("digite a nota");
+                notas[line][colun] = teclado.nextDouble();
+            }
         }
-    } 
-
+        
+        double [] acumuladorNotas = new double[6];
+        int contador = 0;
+        
+        for (int line = 0; line < 6; line++) {
+            for (int colun = 0; colun < 3; colun++) {
+                acumuladorNotas[line] = notas[line][colun] +  acumuladorNotas[line];
+                
+                
+            }
+        }
+        
+        for (int i = 0; i < 6; i++) {
+            System.out.println(" ");
+            acumuladorNotas[i] = acumuladorNotas[i]/3;
+            
+            System.out.println("aluno: "+nomes[i]+" media: "+acumuladorNotas[i]);
+            if (acumuladorNotas[i]>=6){
+                System.out.println("aluno: "+nomes[i]+" aprovado");
+            } else {
+                System.out.println("aluno: "+nomes[i]+" reprovado");
+            }
+        }
+      
+        
+    }
+    
 }
