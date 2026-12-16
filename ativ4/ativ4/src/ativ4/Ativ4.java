@@ -4,49 +4,43 @@ import java.util.Scanner;
 
 public class Ativ4 {
 
+    static String triangulo(int lado1, int lado2, int lado3) {
+     String tipo ="";
+
+        if ((lado3 + lado2) > lado1 && (lado1 + lado2) > lado3 && (lado1 + lado3) > lado2) {
+            if (lado1 == lado2 && lado3 == lado2 && lado1==lado3) {
+                tipo = "e equilatero";
+                
+            } else if (lado1==lado2||lado3==lado2||lado1==lado3) {
+                 tipo = "isoceles";
+
+            } else  {
+                 tipo = "escaleno";
+
+            }
+
+        } else {
+            tipo = "Nao e triangulo";
+        }
+        
+        return tipo;
+    }
+
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         
-        String [] nomes = new String[6];
-        double [][] notas = new double[6][3];
-       
+        int lado11,lado22,lado33;
+        String tipo;
         
-        for (int i = 0; i < 6; i++) {
-            System.out.println("digite o nome do aluno");
-            nomes[i] = teclado.nextLine();
-        }
+        System.out.println("digite os lados do triangulo");
+        lado11 = teclado.nextInt();
+        lado22 = teclado.nextInt();
+        lado33 = teclado.nextInt();
         
-        for (int line = 0; line < 6; line++) {
-            for (int colun = 0; colun < 3; colun++) {
-                System.out.println("digite a nota");
-                notas[line][colun] = teclado.nextDouble();
-            }
-        }
         
-        double [] acumuladorNotas = new double[6];
-        int contador = 0;
-        
-        for (int line = 0; line < 6; line++) {
-            for (int colun = 0; colun < 3; colun++) {
-                acumuladorNotas[line] = notas[line][colun] +  acumuladorNotas[line];
-                
-                
-            }
-        }
-        
-        for (int i = 0; i < 6; i++) {
-            System.out.println(" ");
-            acumuladorNotas[i] = acumuladorNotas[i]/3;
-            
-            System.out.println("aluno: "+nomes[i]+" media: "+acumuladorNotas[i]);
-            if (acumuladorNotas[i]>=6){
-                System.out.println("aluno: "+nomes[i]+" aprovado");
-            } else {
-                System.out.println("aluno: "+nomes[i]+" reprovado");
-            }
-        }
-      
+        tipo = triangulo(lado11, lado22, lado33);
+        System.out.println(tipo);
         
     }
-    
+
 }

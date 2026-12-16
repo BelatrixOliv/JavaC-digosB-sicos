@@ -4,37 +4,29 @@ import java.util.Scanner;
 
 public class Ativ3 {
 
+    static void convercao(double a) {
+        double horas, minutos, segundos;
+
+        horas = a / 3600;
+        if (horas < 1) {
+            horas = 0;
+        }
+        minutos = a / 60;
+        if (minutos < 1) {
+            minutos = 0;
+        }
+        segundos = a * 1;
+
+        System.out.println("Tempo: horas: " + horas + " minutos" + minutos + " segundos: " + segundos);
+    }
+
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
+        double segundos;
+        System.out.println("informe o valor em segundos");
+        segundos = teclado.nextDouble();
 
-        double[][] numeroUsuario = new double[2][2];
-        double[][] multiplicacao = new double[2][2];
-
-        for (int linha = 0; linha < 2; linha++) {
-            for (int coluna = 0; coluna < 2; coluna++) {
-                System.out.println("digite um numero");
-                numeroUsuario[linha][coluna] = teclado.nextDouble();
-            }
-        }
-
-        double maior = numeroUsuario[0][0];
-
-        // coluna = 7 maior = 9
-        for (int linha = 0; linha < 2; linha++) {
-            for (int coluna = 0; coluna < 2; coluna++) {
-                if (numeroUsuario[linha][coluna] > maior) {
-                    maior = numeroUsuario[linha][coluna];
-                }
-            }
-        }
-
-        for (int linha = 0; linha < 2; linha++) {
-            System.out.println(" ");
-            for (int coluna = 0; coluna < 2; coluna++) {
-                multiplicacao[linha][coluna] = numeroUsuario[linha][coluna]*maior;
-                System.out.println( multiplicacao[linha][coluna]);
-            }
-        }
+        convercao(segundos);
     }
 
 }
